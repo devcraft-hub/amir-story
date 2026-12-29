@@ -2,66 +2,119 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>أَمِيرُ وَالْحَمَام</title>
   <meta property="og:title" content="أَمِيرُ وَالْحَمَام" />
-  <meta property="og:description" content="قصة تفاعلية للأطفال مع جمل قابلة للتكبير والتظليل." />
+  <meta property="og:description" content="قصة مصوّرة تفاعلية للأطفال مع تحليل الكلمات إلى مقاطع." />
   <meta property="og:image" content="https://devcraft-hub.github.io/amir-story/page1.jpg" />
   <meta property="og:type" content="website" />
   <style>
     :root {
-      --bg: #fbf6ec;
-      --surface: #fffdf8;
-      --ink: #2b2620;
-      --muted: #6c6257;
-      --accent: #5f8266;
-      --accent-soft: #e8f0e9;
-      --border: #e5d8c2;
-      --highlight: #ffe699;
-      --img-bg: #f5efe3;
-    }
-
-    body.night {
-      --bg: #171918;
-      --surface: #212523;
-      --ink: #f1efe9;
-      --muted: #b5b0a6;
-      --accent: #6e9a78;
-      --accent-soft: #2b3830;
-      --border: #363d39;
-      --highlight: #6f5b1c;
-      --img-bg: #1b1e1c;
+      --paper: #f7efe1;
+      --sheet: #fffdf9;
+      --ink: #2c241d;
+      --muted: #766859;
+      --spine: #d8c6ab;
+      --accent: #4f775d;
+      --accent-soft: #e6efe8;
+      --highlight: #ffe38a;
+      --syllable-bg: #f4ead7;
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
     html, body {
       margin: 0;
       padding: 0;
       width: 100%;
+      max-width: 100%;
       min-height: 100dvh;
-      background: var(--bg);
+      overflow-x: hidden;
+      overscroll-behavior-x: none;
+      background: radial-gradient(circle at top, #fbf6ec, #eadcc6);
       color: var(--ink);
       font-family: "Noto Naskh Arabic", "Geeza Pro", "Tahoma", sans-serif;
-      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .app {
+    .book-shell {
       min-height: 100dvh;
       width: 100%;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+      padding: env(safe-area-inset-top) 10px calc(env(safe-area-inset-bottom) + 10px);
+      gap: 10px;
     }
 
-    .progress-track {
-      width: 100%;
+    .book-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--sheet);
+      border: 1px solid var(--spine);
+      border-radius: 16px;
+      padding: 8px 12px;
+      box-shadow: 0 3px 10px rgba(44, 36, 29, 0.06);
+    }
+
+    .book-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--spine);
+      background: var(--accent-soft);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .page-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--paper);
+      border: 1px solid var(--spine);
+      border-radius: 999px;
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+
+    .book-page {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--sheet);
+      border: 1px solid var(--spine);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(44, 36, 29, 0.12);
+    }
+
+    .progress-bar {
       height: 4px;
-      background: var(--border);
+      width: 100%;
+      background: var(--paper);
     }
 
     .progress-fill {
@@ -71,191 +124,179 @@
       transition: width 0.25s ease;
     }
 
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 14px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .title {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .chip-btn {
-      border: 1px solid var(--border);
-      background: var(--accent-soft);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .counter {
-      font-size: 0.85rem;
-      color: var(--muted);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .stage {
-      flex: 1;
+    .art-frame {
+      position: relative;
       width: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 12px;
-      padding: 12px 14px 16px;
-      touch-action: pan-y;
-    }
-
-    .image-wrap {
-      width: 100%;
-      border-radius: 18px;
+      flex: 1 1 auto;
+      min-height: 46dvh;
+      max-height: 60dvh;
+      background: var(--paper);
       overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 24px rgba(43, 38, 32, 0.08);
     }
 
-    .image-wrap img {
+    .art-frame img {
       display: block;
       width: 100%;
-      max-height: 54dvh;
-      object-fit: contain;
-      background: var(--img-bg);
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
     }
 
-    .sentence-box {
-      width: 100%;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: 16px 18px;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.18s ease, background 0.18s ease;
-    }
-
-    .sentence-box.zoomed {
-      background: var(--accent-soft);
-      border-color: var(--accent);
+    .story-copy {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: linear-gradient(to bottom, var(--sheet), var(--paper));
+      border-top: 1px solid var(--spine);
     }
 
     .sentence {
       margin: 0;
-      font-size: clamp(1.5rem, 5.4vw, 2.3rem);
-      line-height: 1.9;
+      text-align: center;
+      font-size: clamp(1.45rem, 5.4vw, 2.15rem);
+      line-height: 1.95;
       font-weight: 700;
-      transition: font-size 0.2s ease;
-    }
-
-    .sentence-box.zoomed .sentence {
-      font-size: clamp(1.95rem, 7.2vw, 3rem);
     }
 
     .word {
       display: inline;
-      padding: 2px 4px;
-      border-radius: 8px;
+      padding: 2px 5px;
+      border-radius: 9px;
+      cursor: pointer;
       transition: background 0.15s ease;
     }
 
     .word.active {
       background: var(--highlight);
+      box-shadow: inset 0 -2px 0 var(--accent);
     }
 
-    .quiz-card {
+    .syllable-panel {
       display: none;
-      width: 100%;
-      background: var(--surface);
+      background: var(--sheet);
       border: 1.5px solid var(--accent);
-      border-radius: 18px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 10px 12px;
     }
 
-    .quiz-card.show {
+    .syllable-panel.show {
+      display: block;
+    }
+
+    .syllable-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .close-panel {
+      border: none;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .syllable-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      direction: rtl;
+    }
+
+    .syllable-chip {
+      background: var(--syllable-bg);
+      border: 1px solid var(--spine);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .quiz-box {
+      display: none;
+      background: var(--sheet);
+      border: 1px solid var(--spine);
+      border-radius: 16px;
+      padding: 10px 12px;
+    }
+
+    .quiz-box.show {
       display: block;
     }
 
     .quiz-q {
-      margin: 0 0 10px;
-      font-size: 1rem;
-      font-weight: 700;
+      margin: 0 0 8px;
       text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
     }
 
-    .quiz-options {
+    .quiz-opts {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 6px;
     }
 
     .quiz-opt {
-      border: 1px solid var(--border);
+      border: 1px solid var(--spine);
       background: var(--accent-soft);
       color: var(--ink);
-      border-radius: 12px;
-      padding: 10px 8px;
-      font-size: 0.92rem;
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 0.88rem;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
     }
 
     .quiz-opt.right {
-      background: #4e8d5e;
+      background: var(--accent);
       color: #fff;
-      border-color: #4e8d5e;
+      border-color: var(--accent);
     }
 
     .quiz-opt.wrong {
-      background: #b85656;
+      background: #b65b5b;
       color: #fff;
-      border-color: #b85656;
+      border-color: #b65b5b;
     }
 
-    .quiz-feedback {
-      margin-top: 8px;
+    .quiz-msg {
+      margin-top: 6px;
       text-align: center;
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      min-height: 1.2em;
+      min-height: 1.1em;
     }
 
-    .controls {
+    .book-nav {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 10px;
-      padding: 12px 16px 16px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
+      gap: 8px;
+      background: var(--sheet);
+      border: 1px solid var(--spine);
+      border-radius: 16px;
+      padding: 9px 12px;
+      box-shadow: 0 -2px 10px rgba(44, 36, 29, 0.05);
     }
 
     .nav-btn {
       border: none;
-      border-radius: 14px;
-      padding: 13px 16px;
-      font-size: 1rem;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.95rem;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
@@ -264,9 +305,9 @@
     }
 
     .nav-btn.secondary {
-      background: var(--accent-soft);
+      background: var(--paper);
       color: var(--ink);
-      border: 1px solid var(--border);
+      border: 1px solid var(--spine);
     }
 
     .nav-btn:disabled {
@@ -276,60 +317,66 @@
 
     .dots {
       display: flex;
-      gap: 6px;
-      justify-content: center;
+      gap: 5px;
+      align-items: center;
     }
 
     .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--border);
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--spine);
     }
 
     .dot.active {
-      width: 20px;
-      border-radius: 999px;
+      width: 18px;
       background: var(--accent);
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
-
-    <header class="topbar">
-      <h1 class="title">أَمِيرُ وَالْحَمَام</h1>
-      <div class="top-actions">
+  <div class="book-shell">
+    <header class="book-header">
+      <h1 class="book-title">أَمِيرُ وَالْحَمَام</h1>
+      <div class="header-right">
         <button class="chip-btn" id="vowelsBtn" type="button">حركات</button>
-        <button class="chip-btn" id="themeBtn" type="button">ليلي</button>
-        <span class="counter" id="counter">1 / 6</span>
+        <span class="page-badge" id="counter">1 / 6</span>
       </div>
     </header>
 
-    <main class="stage" id="stage">
-      <div class="image-wrap">
+    <main class="book-page" id="bookPage">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="art-frame">
         <img id="pageImg" src="page1.jpg" alt="صفحة القصة" />
       </div>
 
-      <section class="sentence-box" id="sentenceBox">
+      <div class="story-copy">
         <p class="sentence" id="sentenceText"></p>
-      </section>
 
-      <section class="quiz-card" id="quizCard">
-        <p class="quiz-q">ماذا قَدَّمَ أَمِيرُ لِلْحَمَامِ؟</p>
-        <div class="quiz-options">
-          <button class="quiz-opt" type="button" data-answer="wrong">مَاءً</button>
-          <button class="quiz-opt" type="button" data-answer="right">حُبُوبَ الْقَمْحِ</button>
-          <button class="quiz-opt" type="button" data-answer="wrong">تُفَّاحَةً</button>
-        </div>
-        <div class="quiz-feedback" id="quizFeedback"></div>
-      </section>
+        <section class="syllable-panel" id="syllablePanel">
+          <div class="syllable-top">
+            <span id="syllableWordLabel">تحليل الكلمة</span>
+            <button class="close-panel" id="closePanelBtn" type="button">إغلاق</button>
+          </div>
+          <div class="syllable-chips" id="syllableChips"></div>
+        </section>
+
+        <section class="quiz-box" id="quizBox">
+          <p class="quiz-q">ماذا قَدَّمَ أَمِيرُ لِلْحَمَامِ؟</p>
+          <div class="quiz-opts">
+            <button class="quiz-opt" type="button" data-answer="wrong">مَاءً</button>
+            <button class="quiz-opt" type="button" data-answer="right">حُبُوبَ الْقَمْحِ</button>
+            <button class="quiz-opt" type="button" data-answer="wrong">تُفَّاحَةً</button>
+          </div>
+          <div class="quiz-msg" id="quizMsg"></div>
+        </section>
+      </div>
     </main>
 
-    <nav class="controls">
+    <nav class="book-nav">
       <button class="nav-btn secondary" id="prevBtn" type="button">السّابق</button>
       <div class="dots" id="dots"></div>
       <button class="nav-btn" id="nextBtn" type="button">التّالي</button>
@@ -346,32 +393,97 @@
       { img: "page6.jpg", text: "فَأَمِيرُ وَلَدٌ حَنُونٌ" }
     ];
 
-    // إزالة السكون والتنوين والشدة والإبقاء على الفتحة والضمة والكسرة فقط
     const keepBasicVowels = (str) =>
       str.replace(/[\u064B\u064C\u064D\u0651\u0652]/g, "");
 
-    // إزالة جميع الحركات عند اختيار وضع "بدون حركات"
     const stripAllVowels = (str) =>
       str.replace(/[\u064B-\u065F\u0670]/g, "");
 
+    // تقسيم تقريبي لمقاطع القراءة (يجمع الحرف مع حركته وحرف المد الذي يليه)
+    function splitIntoSyllables(word) {
+      const chars = Array.from(word);
+      const marks = new Set(["\u064E", "\u064F", "\u0650", "\u0670"]);
+      const longVowels = new Set(["ا", "ى", "و", "ي"]);
+      const syllables = [];
+      let current = "";
+
+      for (let i = 0; i < chars.length; i++) {
+        const ch = chars[i];
+        if (marks.has(ch)) {
+          current += ch;
+          continue;
+        }
+
+        if (!current) {
+          current = ch;
+          continue;
+        }
+
+        const prevBare = Array.from(stripAllVowels(current)).pop();
+        const isLongVowel =
+          longVowels.has(ch) &&
+          i > 0 &&
+          (ch !== "و" && ch !== "ي" || i + 1 === chars.length || marks.has(chars[i + 1]) === false && !marks.has(chars[i + 1]));
+
+        if (isLongVowel && prevBare && ch !== "ا" && prevBare === "ا") {
+          syllables.push(current);
+          current = ch;
+        } else if (ch === "ا" || ch === "ى") {
+          current += ch;
+          syllables.push(current);
+          current = "";
+        } else {
+          syllables.push(current);
+          current = ch;
+        }
+      }
+
+      if (current) syllables.push(current);
+      return syllables.length ? syllables : [word];
+    }
+
     let index = 0;
-    let zoomed = false;
     let showVowels = true;
+    let activeWord = "";
     let touchStartX = 0;
+    let touchStartY = 0;
 
     const pageImg = document.getElementById("pageImg");
-    const sentenceBox = document.getElementById("sentenceBox");
     const sentenceText = document.getElementById("sentenceText");
     const counter = document.getElementById("counter");
     const progressFill = document.getElementById("progressFill");
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
     const vowelsBtn = document.getElementById("vowelsBtn");
-    const themeBtn = document.getElementById("themeBtn");
-    const quizCard = document.getElementById("quizCard");
-    const quizFeedback = document.getElementById("quizFeedback");
+    const syllablePanel = document.getElementById("syllablePanel");
+    const syllableWordLabel = document.getElementById("syllableWordLabel");
+    const syllableChips = document.getElementById("syllableChips");
+    const closePanelBtn = document.getElementById("closePanelBtn");
+    const quizBox = document.getElementById("quizBox");
+    const quizMsg = document.getElementById("quizMsg");
     const dotsEl = document.getElementById("dots");
-    const stage = document.getElementById("stage");
+    const bookPage = document.getElementById("bookPage");
+
+    function hideSyllables() {
+      activeWord = "";
+      syllablePanel.classList.remove("show");
+      syllableChips.innerHTML = "";
+      document.querySelectorAll(".word.active").forEach(el => el.classList.remove("active"));
+    }
+
+    function showSyllables(word) {
+      const cleanWord = keepBasicVowels(word);
+      const parts = splitIntoSyllables(cleanWord).map(p => showVowels ? p : stripAllVowels(p));
+      syllableWordLabel.textContent = `مقاطع: ${showVowels ? cleanWord : stripAllVowels(cleanWord)}`;
+      syllableChips.innerHTML = "";
+      parts.forEach((part) => {
+        const chip = document.createElement("span");
+        chip.className = "syllable-chip";
+        chip.textContent = part;
+        syllableChips.appendChild(chip);
+      });
+      syllablePanel.classList.add("show");
+    }
 
     function renderDots() {
       dotsEl.innerHTML = "";
@@ -387,25 +499,36 @@
       const baseText = keepBasicVowels(page.text);
       const displayText = showVowels ? baseText : stripAllVowels(baseText);
 
-      zoomed = false;
-      sentenceBox.classList.remove("zoomed");
+      hideSyllables();
       pageImg.src = page.img;
       pageImg.alt = displayText;
       counter.textContent = `${index + 1} / ${pages.length}`;
       progressFill.style.width = `${((index + 1) / pages.length) * 100}%`;
 
       sentenceText.innerHTML = "";
-      const words = displayText.split(" ");
+      const words = baseText.split(" ");
       words.forEach((w, i) => {
         const span = document.createElement("span");
         span.className = "word";
-        span.textContent = w;
+        span.textContent = showVowels ? w : stripAllVowels(w);
+
         span.addEventListener("click", (e) => {
           e.stopPropagation();
-          const already = span.classList.contains("active");
-          document.querySelectorAll(".word.active").forEach(el => el.classList.remove("active"));
-          if (!already) span.classList.add("active");
+          if (activeWord === w && syllablePanel.classList.contains("show")) {
+            hideSyllables();
+            return;
+          }
+          if (span.classList.contains("active")) {
+            activeWord = w;
+            showSyllables(w);
+          } else {
+            document.querySelectorAll(".word.active").forEach(el => el.classList.remove("active"));
+            span.classList.add("active");
+            activeWord = w;
+            syllablePanel.classList.remove("show");
+          }
         });
+
         sentenceText.appendChild(span);
         if (i < words.length - 1) {
           sentenceText.appendChild(document.createTextNode(" "));
@@ -413,7 +536,7 @@
       });
 
       const isLast = index === pages.length - 1;
-      quizCard.classList.toggle("show", isLast);
+      quizBox.classList.toggle("show", isLast);
 
       prevBtn.disabled = index === 0;
       nextBtn.disabled = false;
@@ -427,42 +550,36 @@
       renderDots();
     }
 
-    sentenceBox.addEventListener("click", () => {
-      zoomed = !zoomed;
-      sentenceBox.classList.toggle("zoomed", zoomed);
-    });
-
     vowelsBtn.addEventListener("click", () => {
       showVowels = !showVowels;
       vowelsBtn.textContent = showVowels ? "حركات" : "بدون";
       renderPage();
     });
 
-    themeBtn.addEventListener("click", () => {
-      document.body.classList.toggle("night");
-      themeBtn.textContent = document.body.classList.contains("night") ? "نهاري" : "ليلي";
-    });
+    closePanelBtn.addEventListener("click", hideSyllables);
 
     document.querySelectorAll(".quiz-opt").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".quiz-opt").forEach(el => el.classList.remove("right", "wrong"));
         if (btn.dataset.answer === "right") {
           btn.classList.add("right");
-          quizFeedback.textContent = "أحسنت! إجابة صحيحة.";
+          quizMsg.textContent = "أحسنت! إجابة صحيحة.";
         } else {
           btn.classList.add("wrong");
-          quizFeedback.textContent = "جرّب مرة ثانية.";
+          quizMsg.textContent = "جرّب مرة ثانية.";
         }
       });
     });
 
-    stage.addEventListener("touchstart", (e) => {
+    bookPage.addEventListener("touchstart", (e) => {
       touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
     }, { passive: true });
 
-    stage.addEventListener("touchend", (e) => {
+    bookPage.addEventListener("touchend", (e) => {
       const dx = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(dx) < 55) return;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) < 65 || Math.abs(dy) > Math.abs(dx)) return;
       if (dx < 0 && index < pages.length - 1) {
         index++;
         renderPage();
