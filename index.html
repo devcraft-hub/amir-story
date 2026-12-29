@@ -10,7 +10,7 @@
   <meta property="og:type" content="website" />
   <style>
     :root {
-      --paper: #f7efe1;
+      --paper: #f6efe2;
       --sheet: #fffdf9;
       --ink: #2c241d;
       --muted: #766859;
@@ -35,7 +35,7 @@
       min-height: 100dvh;
       overflow-x: hidden;
       overscroll-behavior-x: none;
-      background: radial-gradient(circle at top, #fbf6ec, #eadcc6);
+      background: radial-gradient(circle at top, #fbf6ec, #e8d9c0);
       color: var(--ink);
       font-family: "Noto Naskh Arabic", "Geeza Pro", "Tahoma", sans-serif;
     }
@@ -98,9 +98,19 @@
       border-radius: 999px;
       padding: 3px 9px;
       white-space: nowrap;
+      direction: ltr;
+    }
+
+    .book-viewport {
+      flex: 1;
+      display: flex;
+      perspective: 1600px;
+      overflow: hidden;
+      border-radius: 22px;
     }
 
     .book-page {
+      position: relative;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -108,13 +118,60 @@
       border: 1px solid var(--spine);
       border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 12px 28px rgba(44, 36, 29, 0.12);
+      transform-origin: right center;
+      transform-style: preserve-3d;
+      box-shadow:
+        inset -10px 0 18px rgba(44, 36, 29, 0.09),
+        0 12px 28px rgba(44, 36, 29, 0.14);
+      transition: transform 0.36s cubic-bezier(0.22, 0.8, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .book-page::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 14px;
+      background: linear-gradient(to left, rgba(44, 36, 29, 0.16), transparent);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .page-curl {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      background: linear-gradient(
+        to right,
+        rgba(255, 253, 249, 0.92),
+        rgba(216, 198, 171, 0.72) 45%,
+        rgba(44, 36, 29, 0.22)
+      );
+      box-shadow: 6px 0 18px rgba(44, 36, 29, 0.22);
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .book-page.turning-next {
+      transform: rotateY(22deg) translateX(18px);
+      opacity: 0.75;
+    }
+
+    .book-page.turning-prev {
+      transform: rotateY(-18deg) translateX(-18px);
+      opacity: 0.75;
     }
 
     .progress-bar {
-      height: 4px;
+      height: 3px;
       width: 100%;
       background: var(--paper);
+      z-index: 2;
     }
 
     .progress-fill {
@@ -344,37 +401,41 @@
       </div>
     </header>
 
-    <main class="book-page" id="bookPage">
-      <div class="progress-bar">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
+    <div class="book-viewport">
+      <main class="book-page" id="bookPage">
+        <div class="page-curl" id="pageCurl"></div>
 
-      <div class="art-frame">
-        <img id="pageImg" src="page1.jpg" alt="صفحة القصة" />
-      </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
 
-      <div class="story-copy">
-        <p class="sentence" id="sentenceText"></p>
+        <div class="art-frame">
+          <img id="pageImg" src="page1.jpg" alt="صفحة القصة" />
+        </div>
 
-        <section class="syllable-panel" id="syllablePanel">
-          <div class="syllable-top">
-            <span id="syllableWordLabel">تحليل الكلمة</span>
-            <button class="close-panel" id="closePanelBtn" type="button">إغلاق</button>
-          </div>
-          <div class="syllable-chips" id="syllableChips"></div>
-        </section>
+        <div class="story-copy">
+          <p class="sentence" id="sentenceText"></p>
 
-        <section class="quiz-box" id="quizBox">
-          <p class="quiz-q">ماذا قَدَّمَ أَمِيرُ لِلْحَمَامِ؟</p>
-          <div class="quiz-opts">
-            <button class="quiz-opt" type="button" data-answer="wrong">مَاءً</button>
-            <button class="quiz-opt" type="button" data-answer="right">حُبُوبَ الْقَمْحِ</button>
-            <button class="quiz-opt" type="button" data-answer="wrong">تُفَّاحَةً</button>
-          </div>
-          <div class="quiz-msg" id="quizMsg"></div>
-        </section>
-      </div>
-    </main>
+          <section class="syllable-panel" id="syllablePanel">
+            <div class="syllable-top">
+              <span id="syllableWordLabel">تحليل الكلمة</span>
+              <button class="close-panel" id="closePanelBtn" type="button">إغلاق</button>
+            </div>
+            <div class="syllable-chips" id="syllableChips"></div>
+          </section>
+
+          <section class="quiz-box" id="quizBox">
+            <p class="quiz-q">ماذا قَدَّمَ أَمِيرُ لِلْحَمَامِ؟</p>
+            <div class="quiz-opts">
+              <button class="quiz-opt" type="button" data-answer="wrong">مَاءً</button>
+              <button class="quiz-opt" type="button" data-answer="right">حُبُوبَ الْقَمْحِ</button>
+              <button class="quiz-opt" type="button" data-answer="wrong">تُفَّاحَةً</button>
+            </div>
+            <div class="quiz-msg" id="quizMsg"></div>
+          </section>
+        </div>
+      </main>
+    </div>
 
     <nav class="book-nav">
       <button class="nav-btn secondary" id="prevBtn" type="button">السّابق</button>
@@ -393,53 +454,60 @@
       { img: "page6.jpg", text: "فَأَمِيرُ وَلَدٌ حَنُونٌ" }
     ];
 
-    const keepBasicVowels = (str) =>
-      str.replace(/[\u064B\u064C\u064D\u0651\u0652]/g, "");
+    const VOWEL_MARKS = new Set(["\u064E", "\u064F", "\u0650", "\u0670"]);
+    const DISALLOWED_MARKS = /[\u064B\u064C\u064D\u0651\u0652]/g;
+    const ALL_MARKS = /[\u064B-\u065F\u0670]/g;
 
-    const stripAllVowels = (str) =>
-      str.replace(/[\u064B-\u065F\u0670]/g, "");
+    const keepBasicVowels = (str) => str.replace(DISALLOWED_MARKS, "");
+    const stripAllVowels = (str) => str.replace(ALL_MARKS, "");
 
-    // تقسيم تقريبي لمقاطع القراءة (يجمع الحرف مع حركته وحرف المد الذي يليه)
+    function isMark(ch) {
+      return VOWEL_MARKS.has(ch);
+    }
+
+    // تحليل الكلمة إلى مقاطع: إذا جاء بعد الحرف حرف مد غير متحرك يُدمج معه في مقطع واحد
     function splitIntoSyllables(word) {
-      const chars = Array.from(word);
-      const marks = new Set(["\u064E", "\u064F", "\u0650", "\u0670"]);
-      const longVowels = new Set(["ا", "ى", "و", "ي"]);
-      const syllables = [];
-      let current = "";
+      const clean = keepBasicVowels(word);
+      const tokens = [];
 
-      for (let i = 0; i < chars.length; i++) {
-        const ch = chars[i];
-        if (marks.has(ch)) {
-          current += ch;
-          continue;
-        }
-
-        if (!current) {
-          current = ch;
-          continue;
-        }
-
-        const prevBare = Array.from(stripAllVowels(current)).pop();
-        const isLongVowel =
-          longVowels.has(ch) &&
-          i > 0 &&
-          (ch !== "و" && ch !== "ي" || i + 1 === chars.length || marks.has(chars[i + 1]) === false && !marks.has(chars[i + 1]));
-
-        if (isLongVowel && prevBare && ch !== "ا" && prevBare === "ا") {
-          syllables.push(current);
-          current = ch;
-        } else if (ch === "ا" || ch === "ى") {
-          current += ch;
-          syllables.push(current);
-          current = "";
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        if (isMark(ch)) {
+          if (tokens.length) tokens[tokens.length - 1].marks += ch;
         } else {
-          syllables.push(current);
-          current = ch;
+          tokens.push({ char: ch, marks: "" });
         }
       }
 
-      if (current) syllables.push(current);
-      return syllables.length ? syllables : [word];
+      const syllables = [];
+      let i = 0;
+
+      while (i < tokens.length) {
+        const cur = tokens[i];
+        const next = tokens[i + 1];
+
+        // حرف المد لا يكون عليه حركة، ويسبق حرفاً له حركة
+        const nextIsLongVowel =
+          next &&
+          next.marks === "" &&
+          cur.marks !== "" &&
+          (
+            next.char === "ا" ||
+            next.char === "ى" ||
+            (next.char === "و" && cur.marks === "\u064F") ||
+            (next.char === "ي" && cur.marks === "\u0650")
+          );
+
+        if (nextIsLongVowel) {
+          syllables.push(cur.char + cur.marks + next.char);
+          i += 2;
+        } else {
+          syllables.push(cur.char + cur.marks);
+          i += 1;
+        }
+      }
+
+      return syllables.length ? syllables : [clean];
     }
 
     let index = 0;
@@ -447,6 +515,7 @@
     let activeWord = "";
     let touchStartX = 0;
     let touchStartY = 0;
+    let isDragging = false;
 
     const pageImg = document.getElementById("pageImg");
     const sentenceText = document.getElementById("sentenceText");
@@ -463,6 +532,7 @@
     const quizMsg = document.getElementById("quizMsg");
     const dotsEl = document.getElementById("dots");
     const bookPage = document.getElementById("bookPage");
+    const pageCurl = document.getElementById("pageCurl");
 
     function hideSyllables() {
       activeWord = "";
@@ -550,6 +620,28 @@
       renderDots();
     }
 
+    function turnPage(direction) {
+      const animClass = direction === "next" ? "turning-next" : "turning-prev";
+      bookPage.classList.add(animClass);
+      setTimeout(() => {
+        if (direction === "next") {
+          index = index < pages.length - 1 ? index + 1 : 0;
+        } else if (index > 0) {
+          index--;
+        }
+        renderPage();
+        bookPage.classList.remove("turning-next", "turning-prev");
+      }, 170);
+    }
+
+    function resetCurl() {
+      isDragging = false;
+      bookPage.style.transition = "";
+      bookPage.style.transform = "";
+      pageCurl.style.opacity = "0";
+      pageCurl.style.width = "0";
+    }
+
     vowelsBtn.addEventListener("click", () => {
       showVowels = !showVowels;
       vowelsBtn.textContent = showVowels ? "حركات" : "بدون";
@@ -571,39 +663,56 @@
       });
     });
 
+    // تقليب عربي: سحب من اليسار لليمين يقلب للصفحة التالية بثني الورقة
     bookPage.addEventListener("touchstart", (e) => {
       touchStartX = e.changedTouches[0].clientX;
       touchStartY = e.changedTouches[0].clientY;
+      isDragging = true;
+      bookPage.style.transition = "none";
+    }, { passive: true });
+
+    bookPage.addEventListener("touchmove", (e) => {
+      if (!isDragging) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dy) > Math.abs(dx)) return;
+
+      const clamped = Math.max(-140, Math.min(180, dx));
+      if (clamped > 0) {
+        // سحب لليمين (تالي / ثني من اليسار)
+        const angle = (clamped / 180) * 18;
+        bookPage.style.transform = `rotateY(${angle}deg) translateX(${clamped * 0.14}px)`;
+        pageCurl.style.opacity = String(Math.min(0.95, clamped / 130));
+        pageCurl.style.width = `${Math.min(54, clamped * 0.32)}px`;
+      } else if (index > 0) {
+        // سحب لليسار (رجوع للصفحة السابقة)
+        const angle = (clamped / 140) * 14;
+        bookPage.style.transform = `rotateY(${angle}deg) translateX(${clamped * 0.12}px)`;
+        pageCurl.style.opacity = "0";
+      }
     }, { passive: true });
 
     bookPage.addEventListener("touchend", (e) => {
+      if (!isDragging) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) < 65 || Math.abs(dy) > Math.abs(dx)) return;
-      if (dx < 0 && index < pages.length - 1) {
-        index++;
-        renderPage();
-      } else if (dx > 0 && index > 0) {
-        index--;
-        renderPage();
+      resetCurl();
+
+      if (Math.abs(dy) > Math.abs(dx) || Math.abs(dx) < 60) return;
+
+      if (dx > 0) {
+        turnPage("next");
+      } else if (dx < 0 && index > 0) {
+        turnPage("prev");
       }
     }, { passive: true });
 
     prevBtn.addEventListener("click", () => {
-      if (index > 0) {
-        index--;
-        renderPage();
-      }
+      if (index > 0) turnPage("prev");
     });
 
     nextBtn.addEventListener("click", () => {
-      if (nextBtn.dataset.mode === "restart") {
-        index = 0;
-        renderPage();
-      } else if (index < pages.length - 1) {
-        index++;
-        renderPage();
-      }
+      turnPage("next");
     });
 
     renderPage();
