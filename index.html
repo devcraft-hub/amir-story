@@ -217,6 +217,10 @@
       { img: "page6.jpg", text: "فَأَمِيرُ وَلَدٌ حَنُونٌ" }
     ];
 
+    // إزالة السكون والتنوين والشدة والإبقاء على الفتحة والضمة والكسرة فقط
+    const stripDisallowedMarks = (str) =>
+      str.replace(/[\u064B\u064C\u064D\u0651\u0652]/g, "");
+
     let index = 0;
     let zoomed = false;
 
@@ -239,14 +243,15 @@
 
     function renderPage() {
       const page = pages[index];
+      const cleanText = stripDisallowedMarks(page.text);
       zoomed = false;
       sentenceBox.classList.remove("zoomed");
       pageImg.src = page.img;
-      pageImg.alt = page.text;
+      pageImg.alt = cleanText;
       counter.textContent = `${index + 1} / ${pages.length}`;
 
       sentenceText.innerHTML = "";
-      const words = page.text.split(" ");
+      const words = cleanText.split(" ");
       words.forEach((w, i) => {
         const span = document.createElement("span");
         span.className = "word";
