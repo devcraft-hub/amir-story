@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أَميرُ وَالحَمام</title>
+  <style>
+    :root {
+      --bg: #fbf6ec;
+      --card: #fffdf8;
+      --ink: #3c2b1e;
+      --accent: #6b8e6b;
+      --accent-soft: #eef4ec;
+      --border: #e6d8be;
+      --highlight: #ffe38a;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #f6efe0 0%, var(--bg) 100%);
+      color: var(--ink);
+      font-family: "Noto Naskh Arabic", "Geeza Pro", "Amiri", Tahoma, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .book {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 14px 36px rgba(60, 43, 30, 0.1);
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 16px 20px 10px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: #fff9ee;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: #7c6756;
+    }
+
+    .stage {
+      padding: 18px 18px 10px;
+    }
+
+    .frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #efe6d5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sentence-box {
+      margin-top: 18px;
+      min-height: 92px;
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--accent-soft);
+      border: 1px solid #d7e5d5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .word-btn {
+      appearance: none;
+      border: 1.5px solid #c9d8c7;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 1.65rem;
+      line-height: 1.5;
+      padding: 4px 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .word-btn.active {
+      background: var(--highlight);
+      border-color: #d9a726;
+      transform: scale(1.24);
+      box-shadow: 0 8px 18px rgba(180, 130, 15, 0.22);
+      z-index: 2;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px 20px;
+    }
+
+    .nav-btn {
+      flex: 1;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .counter {
+      min-width: 74px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #6b5645;
+    }
+
+    .hint {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #7c6756;
+      padding: 0 18px 16px;
+    }
+  </style>
+</head>
+<body>
+  <main class="book">
+    <header class="header">
+      <h1 class="title">أَميرُ وَالحَمام</h1>
+      <p class="subtitle">المس الكلمة لتكبر وتبرز</p>
+    </header>
+
+    <section class="stage">
+      <div class="frame">
+        <img id="pageImage" src="page1.jpg" alt="صورة القصة" />
+      </div>
+      <div id="sentenceBox" class="sentence-box" aria-live="polite"></div>
+    </section>
+
+    <nav class="controls">
+      <button id="prevBtn" class="nav-btn" type="button">السَّابِق</button>
+      <div id="counter" class="counter">1 / 6</div>
+      <button id="nextBtn" class="nav-btn" type="button">التَّالِي</button>
+    </nav>
+
+    <div class="hint">انقر على أي كلمة في الجملة لتكبيرها</div>
+  </main>
+
+  <script>
+    const pages = [
+      { img: "page1.jpg", words: ["أَميرُ", "وَالحَمام"] },
+      { img: "page2.jpg", words: ["رَأى", "أَميرُ", "الحَمام", "يَحومُ", "حَولَ", "الدار"] },
+      { img: "page3.jpg", words: ["قَدَمَ", "أَميرُ", "حُبوب", "القَمح", "لِلحَمام"] },
+      { img: "page4.jpg", words: ["فَرِحَ", "الحَمام", "بِـ", "القَمح"] },
+      { img: "page5.jpg", words: ["صارَ", "الحَمام", "صَديق", "أَميرُ"] },
+      { img: "page6.jpg", words: ["فَأَميرُ", "وَلَد", "حَنون"] }
+    ];
+
+    let currentIndex = 0;
+
+    const pageImage = document.getElementById("pageImage");
+    const sentenceBox = document.getElementById("sentenceBox");
+    const counter = document.getElementById("counter");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function renderPage() {
+      const page = pages[currentIndex];
+      pageImage.src = page.img;
+      pageImage.alt = page.words.join(" ");
+      counter.textContent = `${currentIndex + 1} / ${pages.length}`;
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === pages.length - 1;
+
+      sentenceBox.innerHTML = "";
+      page.words.forEach((word) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "word-btn";
+        btn.textContent = word;
+        btn.addEventListener("click", () => {
+          const alreadyActive = btn.classList.contains("active");
+          sentenceBox.querySelectorAll(".word-btn").forEach((el) => el.classList.remove("active"));
+          if (!alreadyActive) {
+            btn.classList.add("active");
+          }
+        });
+        sentenceBox.appendChild(btn);
+      });
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex -= 1;
+        renderPage();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < pages.length - 1) {
+        currentIndex += 1;
+        renderPage();
+      }
+    });
+
+    renderPage();
+  </script>
+</body>
+</html>
